@@ -1,0 +1,17 @@
+<div class="claim-documents">
+  <h2>Upload required documents</h2>
+
+  <div *ngFor="let docType of requiredDocuments" class="doc-slot">
+    <label>{{ docType }}</label>
+    <input type="file" (change)="onFileSelected(docType, $event)" />
+
+    <div *ngIf="results[docType]" class="status" [class.valid]="results[docType].status === 'valid'">
+      <span>Status: {{ results[docType].status }}</span>
+      <ul *ngIf="results[docType].issues?.length">
+        <li *ngFor="let issue of results[docType].issues">{{ issue }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <button (click)="continue()" [disabled]="!allUploaded()">Continue to review</button>
+</div>

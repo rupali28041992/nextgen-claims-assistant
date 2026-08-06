@@ -1,0 +1,25 @@
+<div class="claim-review" *ngIf="readiness">
+  <h2>Review & submit</h2>
+
+  <div class="score">
+    Readiness score: <strong>{{ readiness.readinessScore * 100 | number: '1.0-0' }}%</strong>
+  </div>
+
+  <div *ngIf="readiness.missingItems.length" class="missing">
+    <h3>Missing items</h3>
+    <ul>
+      <li *ngFor="let item of readiness.missingItems">{{ item }}</li>
+    </ul>
+  </div>
+
+  <div *ngIf="readiness.suggestions.length" class="suggestions">
+    <h3>Suggestions</h3>
+    <ul>
+      <li *ngFor="let suggestion of readiness.suggestions">{{ suggestion }}</li>
+    </ul>
+  </div>
+
+  <button (click)="submit()" [disabled]="!canSubmit() || submitted">
+    {{ submitted ? 'Submitted' : 'Submit claim' }}
+  </button>
+</div>

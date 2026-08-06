@@ -1,0 +1,27 @@
+server:
+  port: 8081
+
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/nextgen_claims
+
+temporal:
+  target: 127.0.0.1:7233     # Temporal Server frontend address on the target machine
+  namespace: default
+  task-queue: claims-task-queue
+
+gorules:
+  base-url: http://localhost:3000   # GoRules server address on the target machine — verify port
+  evaluate-path-template: /api/decisions/{key}/evaluate  # VERIFY against actual GoRules server API
+  decisions:
+    intent: intent-decision
+    classification: classification-decision
+    question: question-decision
+    document: document-decision
+    validation: validation-decision
+    recommendation: recommendation-decision
+
+logging:
+  level:
+    com.nextgen.claims: DEBUG

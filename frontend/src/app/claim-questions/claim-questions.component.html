@@ -1,0 +1,35 @@
+<div class="claim-questions">
+  <h2>A few more details</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div *ngFor="let field of fields" class="field">
+      <label [attr.for]="field.name">{{ field.label }}</label>
+
+      <input
+        *ngIf="field.type === 'text'"
+        [id]="field.name"
+        type="text"
+        [formControlName]="field.name"
+      />
+      <input
+        *ngIf="field.type === 'date'"
+        [id]="field.name"
+        type="date"
+        [formControlName]="field.name"
+      />
+      <input
+        *ngIf="field.type === 'number'"
+        [id]="field.name"
+        type="number"
+        [formControlName]="field.name"
+      />
+      <select *ngIf="field.type === 'boolean'" [id]="field.name" [formControlName]="field.name">
+        <option value="" disabled>Select</option>
+        <option value="true">Yes</option>
+        <option value="false">No</option>
+      </select>
+    </div>
+
+    <button type="submit" [disabled]="form.invalid">Continue</button>
+  </form>
+</div>

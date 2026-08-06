@@ -1,0 +1,24 @@
+<div class="claim-describe">
+  <h2>Describe what happened</h2>
+
+  <textarea
+    [(ngModel)]="description"
+    rows="4"
+    placeholder="e.g. My car got hit while parked outside my house yesterday."
+  ></textarea>
+  <button (click)="submitDescription()">Analyze</button>
+
+  <div *ngIf="suggestedClaimType !== null || confidence > 0" class="suggestion">
+    <p>Suggested claim type: <strong>{{ suggestedClaimType ?? 'Not confident enough — please select' }}</strong>
+      <span *ngIf="confidence > 0">(confidence: {{ confidence * 100 | number: '1.0-0' }}%)</span>
+    </p>
+
+    <label>Claim type</label>
+    <select [(ngModel)]="selectedClaimType">
+      <option value="" disabled>Select claim type</option>
+      <option *ngFor="let type of claimTypes" [value]="type">{{ type }}</option>
+    </select>
+
+    <button (click)="confirm()" [disabled]="!selectedClaimType">Confirm and continue</button>
+  </div>
+</div>

@@ -1,0 +1,6 @@
+<div class="claims-portal" *ngIf="claimId">
+  <app-claim-describe *ngIf="step === 'describe'" [claimId]="claimId" (confirmed)="onTypeConfirmed()"></app-claim-describe>
+  <app-claim-questions *ngIf="step === 'questions'" [claimId]="claimId" (answered)="onAnswered()"></app-claim-questions>
+  <app-claim-documents *ngIf="step === 'documents'" [claimId]="claimId" (done)="onDocumentsDone()"></app-claim-documents>
+  <app-claim-review *ngIf="step === 'review'" [claimId]="claimId"></app-claim-review>
+</div>
